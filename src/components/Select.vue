@@ -1,5 +1,13 @@
 <script setup>
-import { ref, computed, watch, nextTick, useTemplateRef, onMounted, onUnmounted } from "vue";
+import {
+  ref,
+  computed,
+  watch,
+  nextTick,
+  useTemplateRef,
+  onMounted,
+  onUnmounted,
+} from "vue";
 import { useWindowSize, useElementBounding } from "@vueuse/core";
 import { theme } from "@stores/theme";
 import Spinner from "@icons/Spinner.vue";
@@ -51,7 +59,9 @@ watch(
 const isSelected = (option) =>
   selected.value && selected.value.Value == option.Value;
 const filtered = computed(() =>
-  localOptions.value.filter((o) => o.Label.toLowerCase().includes(search.value)),
+  localOptions.value.filter((o) =>
+    o.Label.toLowerCase().includes(search.value),
+  ),
 );
 const sortedOptions = computed(() =>
   [...(props.options ? filtered.value : localOptions.value)].sort(props.sort),
@@ -89,7 +99,8 @@ const toggle = async (e) => {
 const selectOption = (option) => {
   selected.value = option;
   isOpen.value = false;
-  const parsed = "string" == typeof option.Value ? parseInt(option.Value) : option.Value;
+  const parsed =
+    "string" == typeof option.Value ? parseInt(option.Value) : option.Value;
   const value = isNaN(parsed) ? option.Value : parsed;
   emit("update:modelValue", value);
 };
@@ -186,7 +197,9 @@ watch(isOpen, async (value) => {
             <p>Buscando</p>
           </div>
           <div
-            v-else-if="search && (options ? filtered : localOptions).length <= 0"
+            v-else-if="
+              search && (options ? filtered : localOptions).length <= 0
+            "
             class="w-full h-24 flex items-center justify-center text-center text-white/30"
           >
             Nada encontrado
@@ -195,7 +208,9 @@ watch(isOpen, async (value) => {
             v-else
             :class="[
               'flex-1 overflow-hidden overflow-y-auto space-y-0.5',
-              theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
+              theme.grayscale
+                ? 'scrollbar-custom-grayscale'
+                : 'scrollbar-custom',
             ]"
           >
             <div

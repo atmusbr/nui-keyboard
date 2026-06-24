@@ -49,10 +49,10 @@ const allSaved = computed(() => rows.value.every((e) => e.Save));
 
 const numberInvalid = (row) =>
   "number" === row.Mode &&
-  (isNaN(parseInt(digitsOnly(row.Value))) || parseInt(digitsOnly(row.Value)) <= 0);
+  (isNaN(parseInt(digitsOnly(row.Value))) ||
+    parseInt(digitsOnly(row.Value)) <= 0);
 
-const rowInvalid = (row) =>
-  (row.Required && !row.Value) || numberInvalid(row);
+const rowInvalid = (row) => (row.Required && !row.Value) || numberInvalid(row);
 
 const showRow = (row) =>
   ("text" === row.Mode ||
@@ -60,7 +60,10 @@ const showRow = (row) =>
     (!row.Save && "password" === row.Mode) ||
     "area" === row.Mode ||
     "slider" === row.Mode ||
-    (!row.Save && "options" === row.Mode && row.Options && Array.isArray(row.Options)) ||
+    (!row.Save &&
+      "options" === row.Mode &&
+      row.Options &&
+      Array.isArray(row.Options)) ||
     "button" === row.Mode) &&
   !(row.Save && !row.Value?.toString());
 
@@ -144,8 +147,10 @@ useNuiEvent("Open", async (e) => {
             const f = parseFloat(value);
             value = isNaN(f) ? 0 : f;
           } else if ("number" != typeof value) value = 0;
-          if (void 0 === row.Min || null === row.Min || isNaN(row.Min)) row.Min = 0;
-          if (void 0 === row.Max || null === row.Max || isNaN(row.Max)) row.Max = 100;
+          if (void 0 === row.Min || null === row.Min || isNaN(row.Min))
+            row.Min = 0;
+          if (void 0 === row.Max || null === row.Max || isNaN(row.Max))
+            row.Max = 100;
           if (value < row.Min) value = row.Min;
           if (value > row.Max) value = row.Max;
           mapped = {
@@ -198,7 +203,13 @@ useKeyboard("Escape", () => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, hover: true, grayscaleCheck: true, default: "#5865f2" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
     "accept-letter": { rgb: true, default: "#dcffe9" },
     "accept-background": { rgb: true, hover: true, default: "#3fa466" },
@@ -221,30 +232,40 @@ onMounted(() => {
           <div
             :class="[
               'absolute -top-28 -left-24 w-48 h-48 opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -top-14 -left-12 w-48 h-48 opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -bottom-12 -right-7 w-44 h-44 opacity-25',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -bottom-16 -right-14 w-48 h-48 opacity-15',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>
         <h1 class="font-medium mt-7 text-center relative">{{ title }}</h1>
-        <p class="mt-1 text-sm text-white/50 text-center relative">{{ subtitle }}</p>
+        <p class="mt-1 text-sm text-white/50 text-center relative">{{
+          subtitle
+        }}</p>
         <div
           class="p-6 flex flex-col items-stretch gap-2.5 relative"
           ref="inputs"
@@ -254,7 +275,9 @@ onMounted(() => {
               <div
                 v-if="
                   row.Save &&
-                  ('text' === row.Mode || 'number' === row.Mode || 'area' === row.Mode) &&
+                  ('text' === row.Mode ||
+                    'number' === row.Mode ||
+                    'area' === row.Mode) &&
                   row.Value?.toString()
                 "
                 :class="[
@@ -280,12 +303,17 @@ onMounted(() => {
                       : copyToClipboard(index, row.Value?.toString() || '')
                   "
                 >
-                  <component :is="copiedState[index] ? CheckCircle : Copy" class="size-4" />
+                  <component
+                    :is="copiedState[index] ? CheckCircle : Copy"
+                    class="size-4"
+                  />
                 </button>
               </div>
               <Transition name="fade">
                 <CloseCircle
-                  v-if="showValidation && rowInvalid(row) && 'options' !== row.Mode"
+                  v-if="
+                    showValidation && rowInvalid(row) && 'options' !== row.Mode
+                  "
                   :class="[
                     'size-4 absolute right-3 z-10 flex items-center justify-center text-red-500 pointer-events-none',
                     'area' === row.Mode ? 'top-3' : 'top-1/2 -translate-y-1/2',
@@ -293,20 +321,28 @@ onMounted(() => {
                 />
               </Transition>
               <input
-                v-if="'text' === row.Mode || 'number' === row.Mode || 'password' === row.Mode"
+                v-if="
+                  'text' === row.Mode ||
+                  'number' === row.Mode ||
+                  'password' === row.Mode
+                "
                 :id="`row-${index}`"
                 :disabled="row.Save"
                 :type="'password' === row.Mode ? 'password' : 'text'"
                 :class="[
                   'relative z-0 w-full bg-from/40 ring-1 rounded-md pl-3 h-12 leading-10 placeholder:text-white/45 focus:bg-from/70 transition',
                   [
-                    showValidation && rowInvalid(row) ? 'ring-red-500' : 'ring-from/15',
+                    showValidation && rowInvalid(row)
+                      ? 'ring-red-500'
+                      : 'ring-from/15',
                     row.Save ? 'pr-9 save' : 'pr-3',
                   ],
                 ]"
                 :placeholder="row.Placeholder"
                 :value="row.Value ?? ''"
-                :data-maska-tokens="'number' === row.Mode ? '0:\\d:multiple' : ''"
+                :data-maska-tokens="
+                  'number' === row.Mode ? '0:\\d:multiple' : ''
+                "
                 @keydown.enter.prevent="submit"
                 v-maska="'number' === row.Mode ? '0' : undefined"
                 v-model="row.Value"
@@ -319,16 +355,24 @@ onMounted(() => {
                 :class="[
                   'relative z-0 w-full bg-from/40 ring-1 rounded-md pl-3 py-3 placeholder:text-white/35 focus:bg-from/70 transition resize-none block',
                   [
-                    showValidation && row.Required && !row.Value ? 'ring-red-500' : 'ring-from/15',
+                    showValidation && row.Required && !row.Value
+                      ? 'ring-red-500'
+                      : 'ring-from/15',
                     row.Save ? 'pr-9 save' : 'pr-3',
-                    theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
+                    theme.grayscale
+                      ? 'scrollbar-custom-grayscale'
+                      : 'scrollbar-custom',
                   ],
                 ]"
                 :placeholder="row.Placeholder"
                 v-model="row.Value"
               ></textarea>
               <Select
-                v-else-if="'options' === row.Mode && row.Options && Array.isArray(row.Options)"
+                v-else-if="
+                  'options' === row.Mode &&
+                  row.Options &&
+                  Array.isArray(row.Options)
+                "
                 :options="normalizeOptions(row.Options)"
                 :required="showValidation && row.Required && !row.Value"
                 :placeholder="row.Placeholder"
@@ -365,7 +409,10 @@ onMounted(() => {
                 >
                   {{
                     ("number" !== row.Mode && "slider" !== row.Mode) ||
-                    !(isNaN(parseInt(digitsOnly(row.Value))) || parseInt(digitsOnly(row.Value)) <= 0)
+                    !(
+                      isNaN(parseInt(digitsOnly(row.Value))) ||
+                      parseInt(digitsOnly(row.Value)) <= 0
+                    )
                       ? "Campo obrigatório"
                       : "Valor deve ser maior que 0"
                   }}.

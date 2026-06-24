@@ -57,7 +57,8 @@ watch([dragging, elementX], () => {
   const ratio = Math.max(0, Math.min(1, elementX.value / elementWidth.value));
   rawValue.value = props.min + ratio * (props.max - props.min);
   const snapped =
-    Math.round((rawValue.value - props.min) / props.step) * props.step + props.min;
+    Math.round((rawValue.value - props.min) / props.step) * props.step +
+    props.min;
   if (dragging.value)
     model.value = parseFloat(
       Math.max(props.min, Math.min(props.max, snapped)).toFixed(props.digits),
@@ -72,7 +73,9 @@ watch([dragging, elementX], () => {
       required ? 'pr-9 ring-red-500' : 'pr-3 ring-transparent',
     ]"
   >
-    <div class="flex items-center justify-between gap-4 text-white/50 leading-4">
+    <div
+      class="flex items-center justify-between gap-4 text-white/50 leading-4"
+    >
       <p class="truncate">{{ placeholder }}</p>
       <p>{{ model }}</p>
     </div>

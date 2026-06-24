@@ -54,7 +54,7 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:keyboard|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -113,8 +113,18 @@ if (import.meta.env.DEV && isBrowser()) {
         Required: true,
       },
       { Mode: "slider", Placeholder: "Slider", Min: 0, Max: 100, Value: 50 },
-      { Mode: "text", Placeholder: "Salvo (read-only)", Value: "abc123", Save: true },
-      { Mode: "button", Placeholder: "Disparar evento", Event: "demo:evento", Params: { x: 1 } },
+      {
+        Mode: "text",
+        Placeholder: "Salvo (read-only)",
+        Value: "abc123",
+        Save: true,
+      },
+      {
+        Mode: "button",
+        Placeholder: "Disparar evento",
+        Event: "demo:evento",
+        Params: { x: 1 },
+      },
     ],
   };
 
@@ -122,7 +132,10 @@ if (import.meta.env.DEV && isBrowser()) {
     send,
     open: (payload) => send("Open", payload ?? demoPayload),
     text: (placeholder = "Texto", required = false) =>
-      send("Open", { Title: "Texto", Rows: [{ Mode: "text", Placeholder: placeholder, Required: required }] }),
+      send("Open", {
+        Title: "Texto",
+        Rows: [{ Mode: "text", Placeholder: placeholder, Required: required }],
+      }),
   };
 
   const seed = () => {
